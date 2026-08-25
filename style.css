@@ -1,11 +1,11 @@
 body {
     padding: 0;
     margin: 0;
-     background: linear-gradient(to left bottom, rgba(0, 0, 0, 0.863), blue);
+    background: linear-gradient(to left bottom, rgba(0, 0, 0, 0.863), blue);
     justify-content: center;
     align-items: center;
     display: flex;
-     font-family: 'Courier New', Courier, monospace;
+    font-family: 'Courier New', Courier, monospace;
     /* min-height: 100vh; */
 }
 
@@ -33,8 +33,8 @@ body {
     box-shadow: 0 5px 5px 0 black;
 }
 
-.box:hover{
-     background: rgba(0, 0, 0, 0.4);
+.box:hover {
+    background: rgba(0, 0, 0, 0.4);
 
 }
 
@@ -61,14 +61,14 @@ body {
     color: white;
 }
 
-h6{
+h6 {
     display: flex;
     color: white;
     justify-content: center;
     text-align: center;
     /* background: blue; */
     margin: 10px 0 40px 0;
-    
+
 }
 
 a {
@@ -95,12 +95,41 @@ a {
 }
 
 .box-logo img {
-    background: black;
+    /* background: black; */
     width: 100px;
     object-fit: cover;
     display: block;
-    border-radius: 50%;
+    /* Perbaikan sintaks drop-shadow dan tambahan transisi untuk hover */
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.9)); 
+    /* border-radius: 50%; */
+    
+    /* Jalankan animasi otomatis */
+    animation: floatAnim 3s ease-in-out infinite;
+    transition: transform 0.3s ease, filter 0.3s ease;
 }
+
+/* Animasi Otomatis: Membuat logo mengapung naik turun */
+@keyframes floatAnim {
+    0% {
+        transform: translateY(0px);
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.9));
+    }
+    50% {
+        transform: translateY(-8px); /* Logo naik */
+        filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.6)); /* Bayangan menjauh & memudar */
+    }
+    100% {
+        transform: translateY(0px);
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.9));
+    }
+}
+
+/* Efek Interaksi: Sedikit membesar saat kursor menyentuh logo */
+.box-logo img:hover {
+    transform: scale(1.05);
+}
+
+
 
 .box-1 img {
     width: 40px;
